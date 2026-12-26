@@ -1,6 +1,6 @@
 # Maintainer: l0c4lxid <syaidxandhika@gmail.com>
 pkgname=stealth-clicker-pro
-pkgver=4.1.0
+pkgver=4.2.0
 pkgrel=1
 pkgdesc="Modern Cyberpunk Cross-Platform Auto Clicker with Anti-Cheat Evasion (Native Rust Edition)"
 arch=('x86_64')

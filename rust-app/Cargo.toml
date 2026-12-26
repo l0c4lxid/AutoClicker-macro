@@ -1,6 +1,6 @@
 [package]
 name = "stealth-clicker-pro"
-version = "4.1.0"
+version = "4.2.0"
 edition = "2021"
 description = "Stealth Clicker Pro - Native Rust Auto Clicker & Keyboard Key Presser"
 

@@ -3,6 +3,7 @@
 mod app;
 mod config;
 mod engine;
+mod icons;
 mod input;
 mod listeners;
 mod sound;
@@ -27,8 +28,8 @@ fn main() -> eframe::Result<()> {
     let initial_title = config.window_title();
 
     let mut viewport = egui::ViewportBuilder::default()
-        .with_inner_size([920.0, 680.0])
-        .with_min_inner_size([840.0, 620.0])
+        .with_inner_size([1020.0, 650.0])
+        .with_min_inner_size([920.0, 610.0])
         .with_title(initial_title);
 
     if let Some(icon) = load_app_icon() {

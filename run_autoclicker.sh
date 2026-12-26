@@ -1,4 +1,11 @@
 #!/bin/bash
-# Auto Clicker Pro - Linux Launcher Script
+# Stealth Clicker Pro - Native Rust Launcher Script
 cd "$(dirname "$0")"
-python3 main.py
+if [ -x "dist/StealthClickerPro" ]; then
+    exec "./dist/StealthClickerPro"
+elif [ -x "rust-app/target/release/StealthClickerPro" ]; then
+    exec "./rust-app/target/release/StealthClickerPro"
+else
+    echo "[i] Binary not found. Building Rust release app..."
+    exec cargo run --release --manifest-path rust-app/Cargo.toml
+fi

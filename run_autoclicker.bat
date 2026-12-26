@@ -1,9 +1,11 @@
 @echo off
 title Stealth Clicker Pro Launcher
 cd /d "%~dp0"
-python main.py
-if %ERRORLEVEL% NEQ 0 (
-    echo.
-    echo An error occurred while launching Stealth Clicker Pro.
-    pause
+if exist "dist\StealthClickerPro.exe" (
+    start "" "dist\StealthClickerPro.exe"
+) else if exist "rust-app\target\release\StealthClickerPro.exe" (
+    start "" "rust-app\target\release\StealthClickerPro.exe"
+) else (
+    echo [i] Binary not found. Building Rust release app...
+    cargo run --release --manifest-path rust-app\Cargo.toml
 )
