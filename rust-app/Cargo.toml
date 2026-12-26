@@ -1,6 +1,6 @@
 [package]
 name = "stealth-clicker-pro"
-version = "3.2.0"
+version = "4.1.0"
 edition = "2021"
 description = "Stealth Clicker Pro - Native Rust Auto Clicker & Keyboard Key Presser"
 
@@ -16,6 +16,7 @@ serde_json = "1.0"
 dirs = "5.0"
 rand = "0.8"
 image = { version = "0.25", default-features = false, features = ["png"] }
+rodio = { version = "0.19", default-features = false, features = ["symphonia-mp3"] }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.59", features = [

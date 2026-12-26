@@ -48,6 +48,7 @@ jobs:
             libxkbcommon-dev \
             libgl1-mesa-dev \
             libwayland-dev \
+            libasound2-dev \
             xdotool
 
       - name: Build Standalone Rust Executable

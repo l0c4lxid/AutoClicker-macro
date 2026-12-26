@@ -6,12 +6,16 @@ use std::path::PathBuf;
 #[serde(default)]
 pub struct AppConfig {
     pub interval_ms: String,
+    pub start_delay_ms: u64,
+    pub hotkey_instant_start: bool,
     pub action_mode: String,
     pub click_type: String,
     pub custom_key: String,
     pub hotkey: String,
     pub emergency_key: String,
     pub sound_enabled: bool,
+    pub sound_pack: String,
+    pub sound_volume: f32,
     pub human_mode: bool,
     pub sendinput_mode: bool,
     pub disguise_title: String,
@@ -22,12 +26,16 @@ impl Default for AppConfig {
     fn default() -> Self {
         Self {
             interval_ms: "500".to_string(),
+            start_delay_ms: 1500,
+            hotkey_instant_start: true,
             action_mode: "Mouse".to_string(),
             click_type: "Left".to_string(),
             custom_key: "f".to_string(),
             hotkey: "F".to_string(),
             emergency_key: "ESC".to_string(),
             sound_enabled: true,
+            sound_pack: "Anime Girl".to_string(),
+            sound_volume: 0.85,
             human_mode: true,
             sendinput_mode: true,
             disguise_title: "Normal (Auto Clicker)".to_string(),
@@ -97,5 +105,9 @@ impl AppConfig {
         } else {
             self.disguise_title.clone()
         }
+    }
+
+    pub fn use_anime_voice(&self) -> bool {
+        self.sound_pack != "Classic Beep"
     }
 }

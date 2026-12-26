@@ -48,21 +48,32 @@ impl GlobalInputListeners {
                 }
                 prev_emergency_down = em_down;
 
-                // 2. Check Trigger Hotkey (ignore while engine itself is injecting a key/click)
+                // 2. Check Trigger Hotkey (ignore while engine is simulating or within post-sim window)
                 let trig_vks = hotkey_to_vks(&cfg.hotkey);
-                let trig_down = !engine.is_simulating() && trig_vks.iter().any(|&vk| is_vk_down(vk));
+                let trig_down =
+                    !engine.is_suppressing_hotkey() && trig_vks.iter().any(|&vk| is_vk_down(vk));
+
                 if trig_down && !prev_trigger_down && !em_down {
                     match cfg.parsed_interval_ms() {
                         Ok(interval_ms) => {
                             if let Ok(mut err) = last_error.lock() {
                                 *err = None;
                             }
+                            let start_delay_ms = if cfg.hotkey_instant_start {
+                                // Short 180ms settle delay so releasing the hotkey won't interfere
+                                180
+                            } else {
+                                cfg.start_delay_ms
+                            };
                             engine.toggle(RunSettings {
                                 interval_ms,
+                                start_delay_ms,
                                 click_type: cfg.effective_click_type(),
                                 human_mode: cfg.human_mode,
                                 sendinput_mode: cfg.sendinput_mode,
                                 sound_enabled: cfg.sound_enabled,
+                                anime_voice: cfg.use_anime_voice(),
+                                sound_volume: cfg.sound_volume,
                             });
                         }
                         Err(msg) => {
@@ -74,7 +85,7 @@ impl GlobalInputListeners {
                 }
                 prev_trigger_down = trig_down;
 
-                thread::sleep(Duration::from_millis(12));
+                thread::sleep(Duration::from_millis(10));
             }
         });
 
