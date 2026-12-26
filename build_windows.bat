@@ -1,17 +1,19 @@
 @echo off
-title Stealth Clicker Pro - Windows App Builder
+title Stealth Clicker Pro - Windows Rust Builder
 cd /d "%~dp0"
 echo ========================================================
-echo   Stealth Clicker Pro - Building Windows Application (.exe)
+echo   Stealth Clicker Pro - Building Native Rust App (.exe)
 echo ========================================================
 echo.
-python scripts/build_app.py
+cargo build --release --manifest-path rust-app\Cargo.toml
 if %ERRORLEVEL% NEQ 0 (
     echo.
-    echo [!] Process failed with error code %ERRORLEVEL%
+    echo [!] Rust build failed with error code %ERRORLEVEL%
     pause
     exit /b %ERRORLEVEL%
 )
+if not exist dist mkdir dist
+copy /Y rust-app\target\release\StealthClickerPro.exe dist\StealthClickerPro.exe >nul
 echo.
-echo Executable successfully generated inside 'dist' folder!
+echo [OK] Executable generated at: dist\StealthClickerPro.exe
 pause

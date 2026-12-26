@@ -40,12 +40,16 @@ env/
 *.swp
 *.swo
 
-# Arch / Makepkg build artifacts
-pkg/
-src/
+# Arch / Makepkg build artifacts (root-anchored so rust-app/src/ is tracked)
+/pkg/
+/src/
 *.pkg.tar.zst
 *.pkg.tar.xz
 *.pkg.tar.gz
+
+# Rust / Cargo build artifacts
+target/
+rust-app/target/
 
 # OS files
 .DS_Store

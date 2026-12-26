@@ -1,38 +1,26 @@
 # Maintainer: l0c4lxid <syaidxandhika@gmail.com>
 pkgname=stealth-clicker-pro
-pkgver=3.2.0
+pkgver=4.0.0
 pkgrel=1
-pkgdesc="Modern Cyberpunk Cross-Platform Auto Clicker with Anti-Cheat Evasion"
+pkgdesc="Modern Cyberpunk Cross-Platform Auto Clicker with Anti-Cheat Evasion (Native Rust Edition)"
 arch=('x86_64')
 url="https://github.com/l0c4lxid/AutoClicker-macro"
 license=('MIT')
-depends=('python' 'python-pynput' 'tk' 'xdotool' 'ydotool')
-makedepends=('python-pillow' 'pyinstaller')
+depends=('xdotool' 'ydotool' 'libx11' 'libxcb' 'libxkbcommon' 'mesa')
+makedepends=('cargo')
 provides=('stealth-clicker-pro')
 conflicts=('stealth-clicker-pro-git')
 
 build() {
-  cd "$startdir"
-  python scripts/generate_assets.py
-
-  pyinstaller \
-    --name=StealthClickerPro \
-    --onefile \
-    --windowed \
-    --add-data=assets:assets \
-    --hidden-import=pynput \
-    --hidden-import=pynput.keyboard._xorg \
-    --hidden-import=pynput.mouse._xorg \
-    --hidden-import=tkinter \
-    --noconfirm --clean \
-    main.py
+  cd "$startdir/rust-app"
+  cargo build --release --locked
 }
 
 package() {
   cd "$startdir"
 
   # Install binary executable
-  install -Dm755 dist/StealthClickerPro "$pkgdir/usr/bin/stealthclickerpro"
+  install -Dm755 rust-app/target/release/StealthClickerPro "$pkgdir/usr/bin/stealthclickerpro"
 
   # Install application icon
   install -Dm644 assets/icon.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/stealthclickerpro.png"
